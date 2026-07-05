@@ -238,7 +238,7 @@ Es. “Ciao” ****⇒ “oaiC”
  */
 
 function reversed(text){
-    return text.split("").reverse().join("");
+    return text.split("").reverse().join("")
 }
 
 reversed("ciao")
