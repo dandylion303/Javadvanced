@@ -127,4 +127,118 @@ function acronym(text) {
 
 console.log(acronym("problem in chair, not in computer"));
 
+//EXTRA 1
+/*1. Partendo da una stringa (passata come parametro), 
+ritorna il carattere più usato nella stringa stessa.*/
 
+function mostFrequentChar(text) {
+    let count = {}
+
+    for (let char of text) {
+        if (count[char]) {
+            count[char] = count[char] + 1
+        }
+        else {
+            count[char] = 1
+        }
+    }
+    return count
+}
+
+console.log(mostFrequentChar("gatto"))
+
+//EXTRA 2
+/* Controlla che due stringhe passate come parametri siano gli anagrammi l’una dell’altra. 
+Ignora punteggiatura e spazi e ricordate di rendere la stringa tutta in minuscolo. 
+Se le due parole sono anagrammi, ritorna `true`, altrimenti ritorna `false`. */
+function areAnagrams(text1, text2) {
+    if (text1.length !== text2.length) {
+        return false
+    }
+
+    else if (text1.split("").sort().join("") === text2.split("").sort().join("")) {
+        return true
+    }
+
+    else { return false }
+}
+
+console.log(areAnagrams("remo", "more"))
+
+//EXTRA 3
+/*Partendo da una lista di possibili anagrammi e da una parola (entrambi passati come parametri), 
+ritorna un nuovo array contenente tutti gli anagrammi corretti della parola data. 
+
+Per esempio, partendo da “cartine” e [”carenti”, “incerta”, “espatrio”], 
+il valore ritornato deve essere [”carenti”, “incerta”]. */
+
+function areAnagrams2(text1, text2) {
+    let possibleWords = []
+    for (let word of text2) {
+        if (text1.split("").sort().join("") === word.split("").sort().join("")) {
+            possibleWords.push(word)
+        }
+
+    }
+    return possibleWords
+}
+
+console.log(areAnagrams2("cartine", ["carenti", "incerta", "espatrio"]))
+
+
+//EXTRA 4
+/* Partendo da una stringa passata come parametro, 
+ritorna `true` se la stringa è palindroma o `false` se non lo è. */
+
+function isPalindrome(text) {
+    const reversedText = text.split("").reverse().join("")
+    if (text !== reversedText) {
+        return false
+    }
+
+    else {
+        return true
+    }
+}
+
+console.log(isPalindrome("radar"))
+
+
+//EXTRA 5
+/* Partendo da un numero intero (dai parametri) 
+ritorna un numero che contenga le stesse cifre, ma in ordine contrario. 
+Es. 189 ⇒ 981 */
+function reverseNum(num) {
+    const stringNum = num.toString()
+    const newNumber = stringNum.split("").reverse().join("")
+
+    return parseInt(newNumber)
+
+}
+
+console.log(reverseNum(1895))
+
+//EXTRA 6
+//Scrivi una funzione che accetti un numero positivo X come parametro. 
+// La funzione dovrebbe stampare a console una “scala” creata con il carattere “#” e avente X scalini.
+
+function hashify(num) {
+    for (let i = 1; i <= num; i++) {
+        const hash = "#".repeat(i)
+        console.log(hash)
+
+    }
+}
+
+hashify(4)
+
+//EXTRA 7
+/* Crea una funzione che, data una stringa come parametro, ritorni la stessa stringa, ma al contrario. 
+Es. “Ciao” ****⇒ “oaiC”
+ */
+
+function reversed(text){
+    return text.split("").reverse().join("");
+}
+
+reversed("ciao")
